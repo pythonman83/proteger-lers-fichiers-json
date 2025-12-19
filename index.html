@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cours interactif pour apprendre à protéger les fichiers JSON et les données sensibles">
+    <meta name="keywords" content="JSON, sécurité, mot de passe, chiffrement, débutants, cours">
+    <meta name="author" content="MODE 83 - Jean-Claude">
+    <title>Protéger les fichiers JSON - Cours débutants</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Tous les styles de cette page se trouvent dans le fichier styles.css */
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER PRINCIPAL
+    ============================================ -->
+    <div class="container">
+        <header class="header-section">
+            <h1>
+                <i class="bi bi-shield-lock-fill icon-animate"></i>
+                Protéger les fichiers JSON et les données sensibles
+            </h1>
+            <p class="lead">
+                Guide complet pour débutants : Apprendre à sécuriser vos données JSON avec des mots de passe
+            </p>
+            <div class="mt-3">
+                <span class="custom-badge badge-success-custom">
+                    <i class="bi bi-person-check"></i> Débutants
+                </span>
+                <span class="custom-badge badge-warning-custom">
+                    <i class="bi bi-clock"></i> 30 minutes
+                </span>
+                <span class="custom-badge badge-danger-custom">
+                    <i class="bi bi-graph-up"></i> Interactif
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================
+             NAVIGATION PAR ONGLETS
+             ============================================ -->
+        <div class="main-container">
+            <ul class="nav nav-pills nav-fill mb-4" id="mainTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="intro-tab" data-bs-toggle="pill" 
+                            data-bs-target="#intro" type="button" role="tab" 
+                            aria-controls="intro" aria-selected="true">
+                        <i class="bi bi-info-circle"></i> Introduction
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="problemes-tab" data-bs-toggle="pill" 
+                            data-bs-target="#problemes" type="button" role="tab" 
+                            aria-controls="problemes" aria-selected="false">
+                        <i class="bi bi-exclamation-triangle"></i> Les risques
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="solutions-tab" data-bs-toggle="pill" 
+                            data-bs-target="#solutions" type="button" role="tab" 
+                            aria-controls="solutions" aria-selected="false">
+                        <i class="bi bi-shield-check"></i> Solutions
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pratique-tab" data-bs-toggle="pill" 
+                            data-bs-target="#pratique" type="button" role="tab" 
+                            aria-controls="pratique" aria-selected="false">
+                        <i class="bi bi-code-square"></i> Pratique
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="bonnes-pratiques-tab" data-bs-toggle="pill" 
+                            data-bs-target="#bonnes-pratiques" type="button" role="tab" 
+                            aria-controls="bonnes-pratiques" aria-selected="false">
+                        <i class="bi bi-star"></i> Bonnes pratiques
+                    </button>
+                </li>
+            </ul>
+
+            <!-- ============================================
+                 CONTENU DES ONGLETS
+                 ============================================ -->
+            <div class="tab-content" id="mainTabsContent">
+                
+                <!-- ============================================
+                     ONGLET 1 : INTRODUCTION
+                     ============================================ -->
+                <div class="tab-pane fade show active" id="intro" role="tabpanel" aria-labelledby="intro-tab">
+                    <div class="content-card">
+                        <h3><i class="bi bi-book"></i> Qu'est-ce qu'un fichier JSON ?</h3>
+                        <p>
+                            <strong>JSON</strong> (JavaScript Object Notation) est un format de fichier très populaire 
+                            pour <strong>stocker et échanger des données</strong>. <br> Il est facile à lire pour les humains 
+                            et simple à analyser pour les ordinateurs.
+                        </p>
+                        
+                        <div class="alert custom-alert alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <strong>Exemple simple :</strong> Imaginez un carnet d'adresses numérique. 
+                            JSON permet de sauvegarder toutes les informations de manière organisée !
+                        </div>
+
+                        <h5 class="mt-4">📄 Exemple de fichier JSON :</h5>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre>{
+  <span class="string">"nom"</span>: <span class="string">"Regnier"</span>,
+  <span class="string">"prenom"</span>: <span class="string">"Tom"</span>,
+  <span class="string">"email"</span>: <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="92e6fdffbce0f7f5fcfbf7e0d2f5fff3fbfebcf1fdff">[email&#160;protected]</a>"</span>,
+  <span class="string">"mot_de_passe"</span>: <span class="string">"MonMotDePasse123"</span>,
+  <span class="string">"numero_carte"</span>: <span class="string">"1234-5678-9012-3456"</span>
+}</pre>
+                        </div>
+
+                        <div class="alert custom-alert alert-danger mt-3">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>DANGER !</strong> Dans cet exemple, les données sensibles (mot de passe, numéro de carte) 
+                            sont stockées <strong>en clair</strong> (lisibles directement). <br> C'est très dangereux !
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-database"></i> JSON et les bases de données</h3>
+                        <p>
+                            Souvent, les données d'une base de données (MySQL, MongoDB, PostgreSQL) sont exportées 
+                            au format JSON pour :
+                        </p>
+                        <ul class="styled-list">
+                            <li>Créer des sauvegardes (backups)</li>
+                            <li>Transférer des données entre systèmes</li>
+                            <li>Créer des APIs (échange de données entre applications)</li>
+                            <li>Stocker des configurations</li>
+                        </ul>
+
+                        <div class="alert custom-alert alert-warning">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <strong>Le problème :</strong> Si ces fichiers JSON contiennent des informations sensibles 
+                            (mots de passe, données personnelles, informations bancaires), <br> ils doivent être 
+                            <strong>protégés</strong> !
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-trophy"></i> Objectifs de ce cours</h3>
+                        <p>À la fin de ce cours, vous saurez :</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="styled-list">
+                                    <li>Identifier les données sensibles</li>
+                                    <li>Comprendre les risques de sécurité</li>
+                                    <li>Chiffrer les mots de passe</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="styled-list">
+                                    <li>Utiliser des algorithmes de hachage</li>
+                                    <li>Protéger vos fichiers JSON</li>
+                                    <li>Appliquer les bonnes pratiques</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ONGLET 2 : LES RISQUES
+                ============================================ -->
+                <div class="tab-pane fade" id="problemes" role="tabpanel" aria-labelledby="problemes-tab">
+                    <div class="content-card">
+                        <h3><i class="bi bi-bug-fill"></i> Pourquoi c'est dangereux ?</h3>
+                        <p>
+                            Stocker des données sensibles <strong>sans protection</strong> expose vos utilisateurs 
+                            et votre application à de nombreux risques.
+                        </p>
+                    </div>
+
+                    <h4 class="text-center my-4">
+                        <i class="bi bi-arrow-left-right"></i> 
+                        Comparaison : Données non protégées vs protégées
+                    </h4>
+                    
+                    <div class="comparison-container">
+                        <!-- Colonne DANGER -->
+                        <div class="comparison-box danger">
+                            <h5 class="text-danger">
+                                <i class="bi bi-x-circle-fill"></i> Sans protection
+                            </h5>
+                            <div class="code-block">
+                                <pre>{
+  <span class="string">"utilisateur"</span>: <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9ef4fbfff0fdf2ffebfafbb0f2ebf9f1def9f3fff7f2b0fdf1f3">[email&#160;protected]</a>"</span>,
+  <span class="string">"mot_de_passe"</span>: <span class="string">"Azerty123"</span>,
+  <span class="string">"carte_bancaire"</span>: <span class="string">"4532-1234-5678-9010"</span>
+}</pre>
+                            </div>
+                            <p class="text-danger mt-3">
+                                <strong>⚠️ Toutes les données sont lisibles !</strong>
+                            </p>
+                        </div>
+
+                        <!-- Colonne SUCCESS -->
+                        <div class="comparison-box success">
+                            <h5 class="text-success">
+                                <i class="bi bi-check-circle-fill"></i> Avec protection
+                            </h5>
+                            <div class="code-block">
+                                <pre>{
+  <span class="string">"utilisateur"</span>: <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee848b8f808d828f9b8a8bc0829b8981ae89838f8782c08d8183">[email&#160;protected]</a>"</span>,
+  <span class="string">"mot_de_passe"</span>: <span class="string">"$2a$10$N9qo8..."</span>,
+  <span class="string">"carte_bancaire"</span>: <span class="string">"****-****-****-9010"</span>
+}</pre>
+                            </div>
+                            <p class="text-success mt-3">
+                                <strong>✓ Données chiffrées et masquées !</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="content-card mt-4">
+                        <h3><i class="bi bi-person-x"></i> Les principaux risques</h3>
+                        
+                        <!-- Accordéon pour les risques -->
+                        <div class="accordion" id="risquesAccordion">
+                            <!-- Risque 1 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#risque1">
+                                        <i class="bi bi-1-circle-fill me-2"></i> Vol de données
+                                    </button>
+                                </h2>
+                                <div id="risque1" class="accordion-collapse collapse show" 
+                                     data-bs-parent="#risquesAccordion">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Si un pirate informatique (hacker) accède à votre fichier JSON, 
+                                            il peut lire <strong>immédiatement</strong> toutes les informations :
+                                        </p>
+                                        <ul>
+                                            <li>Mots de passe de vos utilisateurs</li>
+                                            <li>Informations personnelles (adresse, téléphone)</li>
+                                            <li>Données bancaires</li>
+                                            <li>Secrets de l'entreprise</li>
+                                        </ul>
+                                        <div class="alert alert-danger mt-3">
+                                            <strong>Conséquence :</strong> Vol d'identité, fraude bancaire, 
+                                            perte de confiance des clients.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risque 2 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" 
+                                            data-bs-toggle="collapse" data-bs-target="#risque2">
+                                        <i class="bi bi-2-circle-fill me-2"></i> Accès non autorisé
+                                    </button>
+                                </h2>
+                                <div id="risque2" class="accordion-collapse collapse" 
+                                     data-bs-parent="#risquesAccordion">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Un employé malveillant ou un stagiaire curieux peut accéder au fichier 
+                                            et voir tous les mots de passe.
+                                        </p>
+                                        <div class="alert alert-warning">
+                                            <strong>Exemple :</strong> Un développeur quitte l'entreprise avec 
+                                            une copie de la base de données exportée en JSON. <br> Il peut alors 
+                                            accéder aux comptes de tous les utilisateurs !
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risque 3 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" 
+                                            data-bs-toggle="collapse" data-bs-target="#risque3">
+                                        <i class="bi bi-3-circle-fill me-2"></i> Non-conformité RGPD
+                                    </button>
+                                </h2>
+                                <div id="risque3" class="accordion-collapse collapse" 
+                                     data-bs-parent="#risquesAccordion">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Le <strong>RGPD</strong> (Règlement Général sur la Protection des Données) 
+                                            impose de protéger les données personnelles.
+                                        </p>
+                                        <div class="alert alert-danger">
+                                            <strong>Sanction :</strong> Les entreprises peuvent recevoir des amendes 
+                                            jusqu'à <strong>20 millions d'euros</strong> ou 4% du chiffre d'affaires 
+                                            annuel !
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risque 4 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" 
+                                            data-bs-toggle="collapse" data-bs-target="#risque4">
+                                        <i class="bi bi-4-circle-fill me-2"></i> Perte de réputation
+                                    </button>
+                                </h2>
+                                <div id="risque4" class="accordion-collapse collapse" 
+                                     data-bs-parent="#risquesAccordion">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Une fuite de données détruit la confiance des utilisateurs et 
+                                            la réputation de votre entreprise.
+                                        </p>
+                                        <div class="alert alert-info">
+                                            <strong>Cas réels :</strong> De grandes entreprises (Facebook, Yahoo, 
+                                            LinkedIn) ont perdu des millions d'utilisateurs après des fuites de données.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card mt-4">
+                        <h3><i class="bi bi-eye-slash"></i> Quelles données protéger ?</h3>
+                        <p>Voici une liste des données considérées comme <strong>sensibles</strong> :</p>
+                        
+                        <table class="table styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Type de donnée</th>
+                                    <th>Exemples</th>
+                                    <th>Niveau de risque</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mots de passe</strong></td>
+                                    <td>Tous les mots de passe utilisateurs</td>
+                                    <td><span class="badge bg-danger">CRITIQUE</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Données bancaires</strong></td>
+                                    <td>Numéros de carte, IBAN, codes CVV</td>
+                                    <td><span class="badge bg-danger">CRITIQUE</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Données personnelles</strong></td>
+                                    <td>Numéro de sécurité sociale, date de naissance</td>
+                                    <td><span class="badge bg-warning">ÉLEVÉ</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Informations de santé</strong></td>
+                                    <td>Dossiers médicaux, ordonnances</td>
+                                    <td><span class="badge bg-danger">CRITIQUE</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Clés API</strong></td>
+                                    <td>Tokens d'accès, secrets d'application</td>
+                                    <td><span class="badge bg-warning">ÉLEVÉ</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Adresses mail/téléphone</strong></td>
+                                    <td>Coordonnées personnelles</td>
+                                    <td><span class="badge bg-info">MOYEN</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ONGLET 3 : SOLUTIONS
+                ============================================ -->
+                <div class="tab-pane fade" id="solutions" role="tabpanel" aria-labelledby="solutions-tab">
+                    <div class="content-card">
+                        <h3><i class="bi bi-shield-fill-check"></i> Les solutions de protection</h3>
+                        <p>
+                            Pour protéger les données sensibles dans un fichier JSON, plusieurs techniques existent. <br> 
+                            Nous allons voir les principales méthodes adaptées aux débutants.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-hash"></i> 1. Le hachage de mot de passe</h3>
+                        <p>
+                            Le <strong>hachage</strong> est une technique qui transforme un mot de passe 
+                            en une chaîne de caractères <strong>illisible et irréversible</strong>.
+                        </p>
+                        
+                        <div class="alert custom-alert alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <strong>Analogie :</strong> C'est comme passer votre mot de passe dans un broyeur. <br> 
+                            Une fois broyé, impossible de retrouver le mot de passe original !
+                        </div>
+
+                        <h5 class="mt-4">🔄 Comment ça fonctionne ?</h5>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="text-center p-4 bg-light rounded">
+                                    <h6>AVANT (Mot de passe original)</h6>
+                                    <div class="code-block mt-3">
+                                        <pre><span class="string">"Azerty123"</span></pre>
+                                    </div>
+                                    <p class="text-danger mt-2">
+                                        <i class="bi bi-unlock-fill"></i> Lisible et dangereux !
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center p-4 bg-light rounded">
+                                    <h6>APRÈS (hash)</h6>
+                                    <div class="code-block mt-3">
+                                        <pre><span class="string">"$2a$10$N9qo8uLO..."</span></pre>
+                                    </div>
+                                    <p class="text-success mt-2">
+                                        <i class="bi bi-lock-fill"></i> Sécurisé et irréversible !
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4">📚 Algorithmes de hachage populaires</h5>
+                        <table class="table styled-table mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Algorithme</th>
+                                    <th>Sécurité</th>
+                                    <th>Usage recommandé</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>bcrypt</strong></td>
+                                    <td><span class="badge bg-success">EXCELLENTE</span></td>
+                                    <td>Mots de passe (RECOMMANDÉ)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHA-256</strong></td>
+                                    <td><span class="badge bg-info">BONNE</span></td>
+                                    <td>Vérification d'intégrité</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MD5</strong></td>
+                                    <td><span class="badge bg-danger">FAIBLE</span></td>
+                                    <td>⚠️ NE PLUS UTILISER</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert custom-alert alert-success mt-3">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Recommandation :</strong> <br> Utilisez toujours <strong><a href="https://bcrypt-generator.com/" target="_blank">bcrypt</a></strong> ou 
+                            <strong><a href="https://argon2.online/" target="_blank">Argon2</a></strong> pour hacher les mots de passe. <br> Ces algorithmes incluent 
+                            un "sel" (salt) qui rend chaque hash unique.
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-key-fill"></i> 2. Le chiffrement symétrique</h3>
+                        <p>
+                            Le <strong>chiffrement</strong> transforme les données en texte illisible, 
+                            mais contrairement au hachage, il est <strong>réversible</strong> avec une clé secrète.
+                        </p>
+
+                        <div class="alert custom-alert alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <strong>Analogie :</strong> C'est comme mettre vos données dans un coffre-fort. 
+                            Seule la bonne clé peut l'ouvrir et retrouver les données originales.
+                        </div>
+
+                        <h5 class="mt-4">🔐 Algorithme AES (Advanced Encryption Standard)</h5>
+                        <p>
+                            AES est l'algorithme de chiffrement le plus utilisé et le plus sûr. <br>
+                            Il est utilisé par les gouvernements et les banques.
+                        </p>
+
+                        <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">
+        <i class="bi bi-clipboard"></i> Copier
+    </button>
+    <pre><span class="comment">// ============================================
+// CHIFFREMENT AES AVEC CRYPTO-JS
+// ============================================</span>
+
+<span class="comment">// 1. Inclure dans le &lt;head&gt; : 
+// &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"&gt;&lt;/script&gt;</span>
+
+<span class="comment">// ============================================
+// FONCTION DE CHIFFREMENT
+// ============================================</span>
+<span class="keyword">function</span> <span class="function">chiffrerAES</span>(donnees, cleSecrete) {
+    <span class="comment">// Convertir en texte si c'est un objet</span>
+    <span class="keyword">const</span> texte = <span class="keyword">typeof</span> donnees === <span class="string">'string'</span> ? donnees : <span class="keyword">JSON</span>.<span class="function">stringify</span>(donnees);
+    
+    <span class="comment">// Chiffrer avec AES</span>
+    <span class="keyword">const</span> chiffre = CryptoJS.AES.<span class="function">encrypt</span>(texte, cleSecrete).<span class="function">toString</span>();
+    
+    <span class="keyword">return</span> chiffre;
+}
+
+<span class="comment">// ============================================
+// FONCTION DE DÉCHIFFREMENT
+// ============================================</span>
+<span class="keyword">function</span> <span class="function">dechiffrerAES</span>(donneeChiffree, cleSecrete) {
+    <span class="keyword">try</span> {
+        <span class="comment">// Déchiffrer avec AES</span>
+        <span class="keyword">const</span> bytes = CryptoJS.AES.<span class="function">decrypt</span>(donneeChiffree, cleSecrete);
+        
+        <span class="comment">// Convertir en texte</span>
+        <span class="keyword">const</span> texte = bytes.<span class="function">toString</span>(CryptoJS.enc.Utf8);
+        
+        <span class="keyword">return</span> texte;
+    } <span class="keyword">catch</span> (error) {
+        <span class="keyword">return</span> <span class="string">"Erreur : clé incorrecte"</span>;
+    }
+}
+
+<span class="comment">// ============================================
+// EXEMPLE 1 : CHIFFRER UNE CHAÎNE
+// ============================================</span>
+<span class="keyword">const</span> donneeOriginale = <span class="string">"Carte bancaire : 1234-5678-9012-3456"</span>;
+<span class="keyword">const</span> cleSecrete = <span class="string">"MaCleSecrete123!"</span>;
+
+<span class="comment">// Chiffrement</span>
+<span class="keyword">const</span> donneeChiffree = <span class="function">chiffrerAES</span>(donneeOriginale, cleSecrete);
+console.<span class="function">log</span>(<span class="string">"Données chiffrées:"</span>, donneeChiffree);
+<span class="comment">// Résultat : "U2FsdGVkX19kL2..."</span>
+
+<span class="comment">// Déchiffrement</span>
+<span class="keyword">const</span> donneeOriginaleRecuperee = <span class="function">dechiffrerAES</span>(donneeChiffree, cleSecrete);
+console.<span class="function">log</span>(<span class="string">"Données déchiffrées:"</span>, donneeOriginaleRecuperee);
+<span class="comment">// Résultat : "Carte bancaire : 1234-5678-9012-3456"</span>
+
+<span class="comment">// ============================================
+// EXEMPLE 2 : CHIFFRER UN OBJET JSON
+// ============================================</span>
+<span class="keyword">const</span> utilisateur = {
+    nom: <span class="string">"Dupont"</span>,
+    carte: <span class="string">"1234-5678-9012-3456"</span>,
+    cvv: <span class="string">"123"</span>
+};
+
+<span class="comment">// Chiffrer l'objet</span>
+<span class="keyword">const</span> utilisateurChiffre = <span class="function">chiffrerAES</span>(utilisateur, cleSecrete);
+console.<span class="function">log</span>(<span class="string">"Utilisateur chiffré:"</span>, utilisateurChiffre);
+
+<span class="comment">// Déchiffrer et récupérer l'objet</span>
+<span class="keyword">const</span> utilisateurDechiffre = <span class="function">dechiffrerAES</span>(utilisateurChiffre, cleSecrete);
+<span class="keyword">const</span> utilisateurObjet = <span class="keyword">JSON</span>.<span class="function">parse</span>(utilisateurDechiffre);
+console.<span class="function">log</span>(<span class="string">"Utilisateur déchiffré:"</span>, utilisateurObjet);</pre>
+</div>
+
+                        <div class="alert custom-alert alert-warning mt-3">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>Important :</strong> La clé secrète doit être stockée en sécurité, 
+                            <strong>jamais dans le code source</strong> ni dans le fichier JSON !
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-eye-slash-fill"></i> 3. Le masquage de données</h3>
+                        <p>
+                            Le <strong>masquage</strong> cache une partie des données sensibles pour 
+                            les rendre moins exploitables en cas de fuite.
+                        </p>
+
+                        <h5 class="mt-4">Exemples de masquage :</h5>
+                        <table class="table styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Donnée originale</th>
+                                    <th>Donnée masquée</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1234-5678-9012-3456</td>
+                                    <td>****-****-****-3456</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b3d9d6d2dd9dd7c6c3dcddc7f3d4ded2dadf9dd0dcde">[email&#160;protected]</a></td>
+                                    <td>j***@gmail.com</td>
+                                </tr>
+                                <tr>
+                                    <td>+33 6 12 34 56 78</td>
+                                    <td>+33 6 ** ** ** 78</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="code-block mt-3">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Fonction JavaScript pour masquer une carte bancaire</span>
+<span class="keyword">function</span> <span class="function">masquerCarte</span>(numeroCarte) {
+    <span class="comment">// Garde seulement les 4 derniers chiffres</span>
+    <span class="keyword">const</span> derniers4 = numeroCarte.<span class="function">slice</span>(-<span class="number">4</span>);
+    <span class="keyword">return</span> <span class="string">"****-****-****-"</span> + derniers4;
+}
+
+<span class="comment">// Utilisation</span>
+<span class="keyword">const</span> carte = <span class="string">"1234-5678-9012-3456"</span>;
+<span class="keyword">const</span> carteMasquee = <span class="function">masquerCarte</span>(carte);
+console.<span class="function">log</span>(carteMasquee); <span class="comment">// "****-****-****-3456"</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-diagram-3-fill"></i> Récapitulatif des solutions</h3>
+                        
+                        <div class="comparison-container">
+                            <div class="comparison-box">
+                                <h5><i class="bi bi-hash"></i> Hachage</h5>
+                                <ul>
+                                    <li>✅ Irréversible</li>
+                                    <li>✅ Parfait pour les mots de passe</li>
+                                    <li>✅ Très sécurisé (bcrypt)</li>
+                                    <li>❌ Ne permet pas de récupérer la donnée</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="comparison-box">
+                                <h5><i class="bi bi-key-fill"></i> Chiffrement</h5>
+                                <ul>
+                                    <li>✅ Réversible avec la clé</li>
+                                    <li>✅ Pour données à récupérer</li>
+                                    <li>✅ Très sécurisé (AES)</li>
+                                    <li>⚠️ Nécessite gestion de clés</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="comparison-box">
+                                <h5><i class="bi bi-eye-slash-fill"></i> Masquage</h5>
+                                <ul>
+                                    <li>✅ Facile à implémenter</li>
+                                    <li>✅ Réduit les risques</li>
+                                    <li>⚠️ Protection partielle</li>
+                                    <li>❌ Pas suffisant seul</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ONGLET 4 : PRATIQUE
+                     ============================================ -->
+                <div class="tab-pane fade" id="pratique" role="tabpanel" aria-labelledby="pratique-tab">
+                    <div class="content-card">
+                        <h3><i class="bi bi-code-slash"></i> Mise en pratique avec JavaScript</h3>
+                        <p>
+                            Passons maintenant à la pratique ! <br> Nous allons voir comment implémenter 
+                            la protection des données avec du code JavaScript que vous pouvez tester directement.
+                        </p>
+                    </div>
+
+                    <!-- Démo 1 : Hachage SHA-256 -->
+                    <div class="interactive-demo">
+                        <h4><i class="bi bi-1-circle-fill"></i> Démo 1 : Hachage SHA-256</h4>
+                        <p class="text-center">Testez le hachage d'un mot de passe avec SHA-256</p>
+                        
+                        <div class="demo-input">
+                            <label for="passwordInput1" class="form-label">
+                                <strong>Entrez un mot de passe :</strong>
+                            </label>
+                            <input type="text" class="form-control" id="passwordInput1" 
+                                   placeholder="Exemple : MonMotDePasse123" value="MonMotDePasse123">
+                            <button class="btn btn-gradient mt-3" onclick="hashPassword()">
+                                <i class="bi bi-hash"></i> Hacher le mot de passe
+                            </button>
+                        </div>
+
+                        <div class="demo-output mt-3" id="hashOutput1" style="display:none;">
+                            <h5><i class="bi bi-check-circle"></i> Résultat du Hachage SHA-256 :</h5>
+                            <p><strong>Mot de passe original :</strong> <span id="originalPassword1"></span></p>
+                            <p><strong>Hash SHA-256 :</strong></p>
+                            <div class="code-block">
+                                <pre id="hashedPassword1"></pre>
+                            </div>
+                            <div class="alert alert-success mt-3">
+                                <i class="bi bi-info-circle"></i>
+                                <strong>Observation :</strong> Le hash est toujours de 64 caractères, 
+                                quelle que soit la longueur du mot de passe original. <br> Il est impossible 
+                                de retrouver le mot de passe à partir du hash !
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Source SHA-256 -->
+                    <div class="content-card">
+                        <h5><i class="bi bi-file-code"></i> Code source - Hachage SHA-256</h5>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Fonction pour hacher un mot de passe avec SHA-256</span>
+<span class="keyword">async function</span> <span class="function">hacherMotDePasse</span>(motDePasse) {
+    <span class="comment">// Convertir le mot de passe en bytes</span>
+    <span class="keyword">const</span> encoder = <span class="keyword">new</span> TextEncoder();
+    <span class="keyword">const</span> data = encoder.<span class="function">encode</span>(motDePasse);
+    
+    <span class="comment">// Calculer le hash SHA-256</span>
+    <span class="keyword">const</span> hashBuffer = <span class="keyword">await</span> crypto.subtle.<span class="function">digest</span>(<span class="string">'SHA-256'</span>, data);
+    
+    <span class="comment">// Convertir le hash en format hexadécimal</span>
+    <span class="keyword">const</span> hashArray = <span class="keyword">Array</span>.<span class="function">from</span>(<span class="keyword">new</span> <span class="keyword">Uint8Array</span>(hashBuffer));
+    <span class="keyword">const</span> hashHex = hashArray.<span class="function">map</span>(b => b.<span class="function">toString</span>(<span class="number">16</span>).<span class="function">padStart</span>(<span class="number">2</span>, <span class="string">'0'</span>)).<span class="function">join</span>(<span class="string">''</span>);
+    
+    <span class="keyword">return</span> hashHex;
+}
+
+<span class="comment">// Exemple d'utilisation</span>
+<span class="keyword">const</span> motDePasse = <span class="string">"MonMotDePasse123"</span>;
+<span class="keyword">const</span> hash = <span class="keyword">await</span> <span class="function">hacherMotDePasse</span>(motDePasse);
+console.<span class="function">log</span>(<span class="string">"Hash SHA-256:"</span>, hash);</pre>
+                        </div>
+                    </div>
+
+                    <!-- Démo 2 : Masquage de Données -->
+                    <div class="interactive-demo mt-4">
+                        <h4><i class="bi bi-2-circle-fill"></i> Démo 2 : Masquage de carte bancaire</h4>
+                        <p class="text-center">Testez le masquage d'un numéro de carte bancaire</p>
+                        
+                        <div class="demo-input">
+                            <label for="cardInput" class="form-label">
+                                <strong>Entrez un numéro de carte (format: XXXX-XXXX-XXXX-XXXX) :</strong>
+                            </label>
+                            <input type="text" class="form-control" id="cardInput" 
+                                   placeholder="1234-5678-9012-3456" value="1234-5678-9012-3456">
+                            <button class="btn btn-secondary-gradient mt-3" onclick="maskCard()">
+                                <i class="bi bi-eye-slash"></i> Masquer la carte
+                            </button>
+                        </div>
+
+                        <div class="demo-output mt-3" id="maskOutput" style="display:none;">
+                            <h5><i class="bi bi-check-circle"></i> Résultat du masquage :</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Carte originale :</strong></p>
+                                    <div class="code-block">
+                                        <pre id="originalCard"></pre>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Carte masquée :</strong></p>
+                                    <div class="code-block">
+                                        <pre id="maskedCard"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <i class="bi bi-info-circle"></i>
+                                <strong>Utilité :</strong> Le masquage permet d'afficher une partie de la carte 
+                                pour que l'utilisateur la reconnaisse, tout en protégeant les chiffres sensibles.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Source Masquage -->
+                    <div class="content-card">
+                        <h5><i class="bi bi-file-code"></i> Code source - masquage de carte</h5>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Fonction pour masquer un numéro de carte bancaire</span>
+<span class="keyword">function</span> <span class="function">masquerCarteBancaire</span>(numeroCarte) {
+    <span class="comment">// Retirer les espaces et tirets pour traiter la carte</span>
+    <span class="keyword">const</span> numeroNettoye = numeroCarte.<span class="function">replace</span>(<span class="string">/[\s-]/g</span>, <span class="string">''</span>);
+    
+    <span class="comment">// Vérifier que le numéro a au moins 4 chiffres</span>
+    <span class="keyword">if</span> (numeroNettoye.length < <span class="number">4</span>) {
+        <span class="keyword">return</span> <span class="string">"Numéro invalide"</span>;
+    }
+    
+    <span class="comment">// Garder les 4 derniers chiffres</span>
+    <span class="keyword">const</span> derniers4 = numeroNettoye.<span class="function">slice</span>(-<span class="number">4</span>);
+    
+    <span class="comment">// Créer le masque avec des étoiles</span>
+    <span class="keyword">const</span> carteMasquee = <span class="string">"****-****-****-"</span> + derniers4;
+    
+    <span class="keyword">return</span> carteMasquee;
+}
+
+<span class="comment">// Exemple d'utilisation</span>
+<span class="keyword">const</span> carte = <span class="string">"1234-5678-9012-3456"</span>;
+<span class="keyword">const</span> carteMasquee = <span class="function">masquerCarteBancaire</span>(carte);
+console.<span class="function">log</span>(<span class="string">"Carte masquée:"</span>, carteMasquee); <span class="comment">// "****-****-****-3456"</span></pre>
+                        </div>
+                    </div>
+
+                    <!-- Démo 3 : JSON Complet -->
+                    <div class="interactive-demo mt-4">
+                        <h4><i class="bi bi-3-circle-fill"></i> Démo 3 : Protéger un Fichier JSON Complet</h4>
+                        <p class="text-center">Voyez comment transformer un JSON non sécurisé en JSON protégé</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="demo-input">
+                                    <h6 class="text-danger">
+                                        <i class="bi bi-unlock"></i> JSON NON SÉCURISÉ
+                                    </h6>
+                                    <textarea class="form-control" id="unsafeJson" rows="10" readonly>{
+  "nom": "Bismuth",
+  "prenom": "Paul",
+  "email": "paul.bismuth@gmail.com",
+  "mot_de_passe": "Azerty123",
+  "carte": "1234-5678-9012-3456",
+  "telephone": "0612345678"
+}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="demo-output" id="secureJsonOutput">
+                                    <h6 class="text-success">
+                                        <i class="bi bi-lock"></i> JSON SÉCURISÉ
+                                    </h6>
+                                    <textarea class="form-control" id="safeJson" rows="10" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button class="btn btn-gradient" onclick="secureJson()">
+                                <i class="bi bi-shield-lock"></i> Sécuriser le JSON
+                            </button>
+                        </div>
+
+                        <div class="alert alert-success mt-3" style="display:none;" id="jsonSuccessAlert">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Transformations effectuées :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>✅ Mot de passe haché avec SHA-256</li>
+                                <li>✅ Carte bancaire masquée (4 derniers chiffres)</li>
+                                <li>✅ Téléphone partiellement masqué</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Code Source JSON Complet -->
+                    <div class="content-card">
+                        <h5><i class="bi bi-file-code"></i> Code source - Protection JSON complète</h5>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Fonction complète pour sécuriser un objet JSON</span>
+<span class="keyword">async function</span> <span class="function">securiserJSON</span>(objetJson) {
+    <span class="comment">// Créer une copie de l'objet pour ne pas modifier l'original</span>
+    <span class="keyword">const</span> objetSecurise = { ...objetJson };
+    
+    <span class="comment">// 1. Hacher le mot de passe</span>
+    <span class="keyword">if</span> (objetSecurise.mot_de_passe) {
+        objetSecurise.mot_de_passe = <span class="keyword">await</span> <span class="function">hacherMotDePasse</span>(objetSecurise.mot_de_passe);
+    }
+    
+    <span class="comment">// 2. Masquer la carte bancaire</span>
+    <span class="keyword">if</span> (objetSecurise.carte) {
+        objetSecurise.carte = <span class="function">masquerCarteBancaire</span>(objetSecurise.carte);
+    }
+    
+    <span class="comment">// 3. Masquer le téléphone (garder les 2 derniers chiffres)</span>
+    <span class="keyword">if</span> (objetSecurise.telephone) {
+        <span class="keyword">const</span> tel = objetSecurise.telephone;
+        objetSecurise.telephone = tel.<span class="function">slice</span>(<span class="number">0</span>, <span class="number">2</span>) + <span class="string">"********"</span> + tel.<span class="function">slice</span>(-<span class="number">2</span>);
+    }
+    
+    <span class="keyword">return</span> objetSecurise;
+}
+
+<span class="comment">// Exemple d'utilisation</span>
+<span class="keyword">const</span> utilisateur = {
+    nom: <span class="string">"Bismuth"</span>,
+    prenom: <span class="string">"Paul"</span>,
+    email: <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="137e72617a7653766b727e637f763d707c7e">[email&#160;protected]</a>"</span>,
+    mot_de_passe: <span class="string">"Azerty123"</span>,
+    carte: <span class="string">"1234-5678-9012-3456"</span>,
+    telephone: <span class="string">"0612345678"</span>
+};
+
+<span class="keyword">const</span> utilisateurSecurise = <span class="keyword">await</span> <span class="function">securiserJSON</span>(utilisateur);
+console.<span class="function">log</span>(<span class="string">"Utilisateur sécurisé:"</span>, <span class="keyword">JSON</span>.<span class="function">stringify</span>(utilisateurSecurise, <span class="keyword">null</span>, <span class="number">2</span>));</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ONGLET 5 : BONNES PRATIQUES
+                     ============================================ -->
+                <div class="tab-pane fade" id="bonnes-pratiques" role="tabpanel" aria-labelledby="bonnes-pratiques-tab">
+                    <div class="content-card">
+                        <h3><i class="bi bi-star-fill"></i> Les bonnes pratiques de sécurité</h3>
+                        <p>
+                            Maintenant que vous connaissez les techniques de protection, voici un guide complet 
+                            des <strong>bonnes pratiques</strong> à appliquer dans vos projets.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-1-circle-fill"></i> Ne JAMAIS stocker en clair</h3>
+                        <div class="comparison-container">
+                            <div class="comparison-box danger">
+                                <h5 class="text-danger"><i class="bi bi-x-circle"></i> À NE JAMAIS FAIRE</h5>
+                                <div class="code-block">
+                                    <pre>{
+  <span class="string">"password"</span>: <span class="string">"MyPassword123"</span>,
+  <span class="string">"api_key"</span>: <span class="string">"sk_live_123456789"</span>
+}</pre>
+                                </div>
+                                <p class="text-danger mt-2">
+                                    ❌ Données sensibles en clair = DANGER !
+                                </p>
+                            </div>
+                            
+                            <div class="comparison-box success">
+                                <h5 class="text-success"><i class="bi bi-check-circle"></i> À FAIRE</h5>
+                                <div class="code-block">
+                                    <pre>{
+  <span class="string">"password_hash"</span>: <span class="string">"$2a$10$..."</span>,
+  <span class="string">"api_key"</span>: <span class="string">"CHIFFRÉ_OU_VARIABLE_ENV"</span>
+}</pre>
+                                </div>
+                                <p class="text-success mt-2">
+                                    ✅ Données protégées et sécurisées !
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-2-circle-fill"></i> Utiliser des variables d'environnement</h3>
+                        <p>
+                            Les <strong>clés secrètes</strong>, tokens API et mots de passe ne doivent 
+                            JAMAIS être dans le code source. <br> Utilisez des variables d'environnement.
+                        </p>
+
+                        <div class="alert custom-alert alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <strong>Qu'est-ce qu'une variable d'environnement ?</strong> 
+                            C'est une variable stockée en dehors du code, dans la configuration du serveur.
+                        </div>
+
+                        <h5 class="mt-4">Exemple avec Node.js :</h5>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Fichier .env (à ne JAMAIS publier sur GitHub !)</span>
+DB_PASSWORD=MonMotDePasseSecret123
+API_KEY=sk_live_1234567890abcdef
+ENCRYPTION_KEY=MaCleDeChiffrementSecrete
+
+<span class="comment">// Fichier app.js - Utilisation des variables d'environnement</span>
+<span class="keyword">require</span>(<span class="string">'dotenv'</span>).<span class="function">config</span>();
+
+<span class="keyword">const</span> dbPassword = process.env.DB_PASSWORD;
+<span class="keyword">const</span> apiKey = process.env.API_KEY;
+
+<span class="comment">// ✅ Les secrets ne sont jamais dans le code !</span></pre>
+                        </div>
+
+                        <div class="alert custom-alert alert-warning mt-3">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>Important :</strong> Ajoutez toujours <code>.env</code> dans votre fichier 
+                            <code>.gitignore</code> pour ne pas le publier sur GitHub !
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-3-circle-fill"></i> Choisir le bon algorithme</h3>
+                        <table class="table styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Cas d'usage</th>
+                                    <th>Algorithme recommandé</th>
+                                    <th>Pourquoi ?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mots de passe</strong></td>
+                                    <td><span class="badge bg-success">bcrypt ou Argon2</span></td>
+                                    <td>Lent intentionnellement, résistant aux attaques</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Données à récupérer</strong></td>
+                                    <td><span class="badge bg-info">AES-256</span></td>
+                                    <td>Chiffrement réversible et très sécurisé</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vérification d'intégrité</strong></td>
+                                    <td><span class="badge bg-info">SHA-256</span></td>
+                                    <td>Rapide et fiable pour vérifier qu'un fichier n'a pas été modifié</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tokens de session</strong></td>
+                                    <td><span class="badge bg-primary">JWT avec RS256</span></td>
+                                    <td>Standard sécurisé pour l'authentification</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-4-circle-fill"></i> Ajouter un "Sel" (Salt)</h3>
+                        <p>
+                            Un <strong>sel</strong> est une valeur aléatoire ajoutée au mot de passe avant le hachage. <br> 
+                            Cela rend chaque hash unique, même pour des mots de passe identiques.
+                        </p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <h6 class="text-danger">❌ Sans sel :</h6>
+                                    <div class="code-block mt-2">
+                                        <pre><span class="comment">// Utilisateur 1</span>
+mot_de_passe: <span class="string">"Azerty123"</span>
+hash: <span class="string">"abc123..."</span>
+
+<span class="comment">// Utilisateur 2</span>
+mot_de_passe: <span class="string">"Azerty123"</span>
+hash: <span class="string">"abc123..."</span>
+
+<span class="comment">// ⚠️ Même hash = pirate peut deviner !</span></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <h6 class="text-success">✅ Avec sel :</h6>
+                                    <div class="code-block mt-2">
+                                        <pre><span class="comment">// Utilisateur 1</span>
+mot_de_passe: <span class="string">"Azerty123"</span>
+hash: <span class="string">"def456..."</span>
+
+<span class="comment">// Utilisateur 2</span>
+mot_de_passe: <span class="string">"Azerty123"</span>
+hash: <span class="string">"xyz789..."</span>
+
+<span class="comment">// ✅ Hash différents = plus sécurisé !</span></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert custom-alert alert-success mt-3">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Bonne nouvelle :</strong> bcrypt et Argon2 génèrent automatiquement un sel unique !
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-5-circle-fill"></i> Limiter les données stockées</h3>
+                        <p>
+                            Le meilleur moyen de protéger des données sensibles est... <strong>de ne pas les stocker !</strong>
+                        </p>
+
+                        <ul class="styled-list">
+                            <li>Ne stockez que ce dont vous avez réellement besoin</li>
+                            <li>Supprimez les données obsolètes régulièrement</li>
+                            <li>Ne gardez JAMAIS les numéros de carte complets (utilisez un service comme Stripe)</li>
+                            <li>Évitez de stocker des données médicales ou très personnelles si possible</li>
+                        </ul>
+
+                        <div class="alert custom-alert alert-info mt-3">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <strong>Principe du moindre privilège :</strong> Ne collectez et ne stockez que 
+                            les informations strictement nécessaires au fonctionnement de votre application.
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-6-circle-fill"></i> Sécuriser l'accès aux fichiers</h3>
+                        <p>
+                            Même avec des données chiffrées, vous devez limiter qui peut accéder aux fichiers JSON.
+                        </p>
+
+                        <table class="table styled-table mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Mesure de sécurité</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class="bi bi-folder-lock"></i> <strong>Permissions fichiers</strong></td>
+                                    <td>Sur Linux/Mac : <code>chmod 600 fichier.json</code> (lecture/écriture propriétaire uniquement)</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="bi bi-shield-lock"></i> <strong>HTTPS obligatoire</strong></td>
+                                    <td>Toujours utiliser HTTPS pour transmettre des données</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="bi bi-person-badge"></i> <strong>Authentification</strong></td>
+                                    <td>API protégées par tokens, OAuth, ou JWT</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="bi bi-cloud-lock"></i> <strong>Stockage sécurisé</strong></td>
+                                    <td>Utiliser des services comme AWS KMS, Azure Key Vault</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-7-circle-fill"></i> Logger et auditer</h3>
+                        <p>
+                            Gardez une trace des accès aux données sensibles pour détecter les activités suspectes.
+                        </p>
+
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+                            <pre><span class="comment">// Exemple de log d'accès sécurisé</span>
+<span class="keyword">function</span> <span class="function">accederDonneesSensibles</span>(userId, action) {
+    <span class="comment">// Logger l'accès</span>
+    <span class="keyword">const</span> logEntry = {
+        timestamp: <span class="keyword">new</span> <span class="keyword">Date</span>().<span class="function">toISOString</span>(),
+        userId: userId,
+        action: action,
+        ipAddress: request.ip
+    };
+    
+    <span class="comment">// Enregistrer dans un système de logs sécurisé</span>
+    logger.<span class="function">security</span>(logEntry);
+    
+    <span class="comment">// Accéder aux données...</span>
+}
+
+<span class="comment">// ⚠️ IMPORTANT : Ne loggez JAMAIS les mots de passe ou données sensibles !</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-list-check"></i> Checklist finale</h3>
+                        <p>Avant de déployer votre application, vérifiez :</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>🔒 Sécurité des données</h5>
+                                <ul class="styled-list">
+                                    <li>Tous les mots de passe sont hachés (bcrypt/Argon2)</li>
+                                    <li>Aucune donnée sensible en clair dans le code</li>
+                                    <li>Variables d'environnement utilisées</li>
+                                    <li>Données chiffrées si nécessaire (AES)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>🛡️ Protection infrastructure</h5>
+                                <ul class="styled-list">
+                                    <li>HTTPS activé partout</li>
+                                    <li>Permissions fichiers correctes</li>
+                                    <li>Logs de sécurité en place</li>
+                                    <li>Sauvegardes chiffrées</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <h5>📋 Conformité</h5>
+                                <ul class="styled-list">
+                                    <li>Politique de confidentialité claire</li>
+                                    <li>Consentement utilisateurs (RGPD)</li>
+                                    <li>Droit à l'oubli implémenté</li>
+                                    <li>Minimisation des données</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>🔄 Maintenance</h5>
+                                <ul class="styled-list">
+                                    <li>Mises à jour de sécurité régulières</li>
+                                    <li>Revue de code périodique</li>
+                                    <li>Tests de pénétration annuels</li>
+                                    <li>Plan de réponse aux incidents</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="bi bi-book-half"></i> Ressources pour aller plus loin</h3>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-file-earmark-text" style="font-size: 3rem; color: #667eea;"></i>
+                                    <h5 class="mt-3">Documentation</h5>
+                                    <p class="small">
+                                        <strong>OWASP</strong> : Guide de sécurité des applications web<br>
+                                        <strong>MDN</strong> : Web Crypto API
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-journal-code" style="font-size: 3rem; color: #667eea;"></i>
+                                    <h5 class="mt-3">Bibliothèques</h5>
+                                    <p class="small">
+                                        <strong>bcrypt.js</strong> : Hachage de mots de passe<br>
+                                        <strong>crypto-js</strong> : Chiffrement JavaScript
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-shield-check" style="font-size: 3rem; color: #667eea;"></i>
+                                    <h5 class="mt-3">Outils</h5>
+                                    <p class="small">
+                                        <strong>Have I Been Pwned</strong> : Vérifier si des mots de passe ont fuité<br>
+                                        <strong>OWASP ZAP</strong> : Tests de sécurité
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert custom-alert alert-success">
+                        <h4><i class="bi bi-trophy-fill"></i> Félicitations !</h4>
+                        <p>
+                            Vous avez maintenant toutes les connaissances de base pour protéger vos fichiers JSON 
+                            et vos données sensibles. <br> N'oubliez pas que la sécurité est un <strong>processus continu</strong>, 
+                            pas une destination !
+                        </p>
+                        <p class="mb-0">
+                            <strong>Prochaines étapes :</strong> Pratiquez avec vos propres projets, restez informé 
+                            des nouvelles vulnérabilités, et n'hésitez pas à demander des revues de sécurité.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <footer class="footer-section">
+            <p><strong>MODE 83 - formation développement Web et Web mobile</strong></p>
+            <p>📍 Draguignan, France | 🌐 <a href="https://mode83.net/site/" target="_blank">https://mode83.net/site/</a></p>
+            <p>
+                <i class="bi bi-envelope-fill"></i> Contact : 
+                <a href="/cdn-cgi/l/email-protection#187b77766c797b6c5875777c7d202b36767d6c"><span class="__cf_email__" data-cfemail="dbbeb6bab2b79bb6b4bfbe0308f5b5bea">[email protected]</span></a>
+            </p>
+            <hr>
+            <p class="small text-muted">
+                © 2025 MODE 83 - Tous droits réservés | 
+                Cours créé pour les apprenants DWWM 
+            </p>
+        </footer>
+    </div>
+
+    <!-- ============================================
+         SCRIPTS JAVASCRIPT
+         ============================================ -->
+    <!-- Bootstrap 5.3.0 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script personnalisé -->
+    <script>
+        // ============================================
+        // FONCTION : COPIER LE CODE
+        // ============================================
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling;
+            const codeText = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="bi bi-check-circle"></i> Copié !';
+                button.style.background = 'rgba(40, 167, 69, 0.3)';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            }).catch(err => {
+                console.error('Erreur lors de la copie:', err);
+                alert('Erreur lors de la copie du code');
+            });
+        }
+
+        // ============================================
+        // FONCTION : HACHER UN MOT DE PASSE (SHA-256)
+        // ============================================
+        async function hashPassword() {
+            const password = document.getElementById('passwordInput1').value;
+            
+            if (!password) {
+                alert('Veuillez entrer un mot de passe');
+                return;
+            }
+
+            // Afficher un indicateur de chargement
+            const outputDiv = document.getElementById('hashOutput1');
+            outputDiv.style.display = 'block';
+            outputDiv.innerHTML = '<div class="loading-spinner"></div><p class="text-center mt-3">Calcul du hash en cours...</p>';
+
+            try {
+                // Convertir le mot de passe en bytes
+                const encoder = new TextEncoder();
+                const data = encoder.encode(password);
+                
+                // Calculer le hash SHA-256
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                
+                // Convertir le hash en format hexadécimal
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                
+                // Afficher les résultats
+                outputDiv.innerHTML = `
+                    <h5><i class="bi bi-check-circle"></i> Résultat du Hachage SHA-256 :</h5>
+                    <p><strong>Mot de passe original :</strong> <span>${password}</span></p>
+                    <p><strong>Hash SHA-256 :</strong></p>
+                    <div class="code-block">
+                        <pre>${hashHex}</pre>
+                    </div>
+                    <div class="alert alert-success mt-3">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Observation :</strong> Le hash est toujours de 64 caractères, 
+                        quelle que soit la longueur du mot de passe original. Il est impossible 
+                        de retrouver le mot de passe à partir du hash !
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Erreur lors du hachage:', error);
+                outputDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Erreur :</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================
+        // FONCTION : MASQUER UNE CARTE BANCAIRE
+        // ============================================
+        function maskCard() {
+            const card = document.getElementById('cardInput').value;
+            
+            if (!card) {
+                alert('Veuillez entrer un numéro de carte');
+                return;
+            }
+
+            const cleanCard = card.replace(/[\s-]/g, '');
+            
+            if (cleanCard.length < 4) {
+                alert('Numéro de carte invalide (trop court)');
+                return;
+            }
+
+            const last4 = cleanCard.slice(-4);
+            const maskedCard = '****-****-****-' + last4;
+
+            document.getElementById('originalCard').textContent = card;
+            document.getElementById('maskedCard').textContent = maskedCard;
+            document.getElementById('maskOutput').style.display = 'block';
+        }
+
+        // ============================================
+        // FONCTION : SÉCURISER UN JSON COMPLET
+        // ============================================
+        async function secureJson() {
+            const unsafeJsonText = document.getElementById('unsafeJson').value;
+            
+            try {
+                const unsafeData = JSON.parse(unsafeJsonText);
+                const secureData = { ...unsafeData };
+                
+                // 1. Hacher le mot de passe
+                if (secureData.mot_de_passe) {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode(secureData.mot_de_passe);
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                    const hashArray = Array.from(new Uint8Array(hashBuffer));
+                    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    secureData.mot_de_passe_hash = hashHex;
+                    delete secureData.mot_de_passe;
+                }
+                
+                // 2. Masquer la carte bancaire
+                if (secureData.carte) {
+                    const cleanCard = secureData.carte.replace(/[\s-]/g, '');
+                    const last4 = cleanCard.slice(-4);
+                    secureData.carte = '****-****-****-' + last4;
+                }
+                
+                // 3. Masquer le téléphone
+                if (secureData.telephone) {
+                    const tel = secureData.telephone;
+                    secureData.telephone = tel.slice(0, 2) + '********' + tel.slice(-2);
+                }
+                
+                document.getElementById('safeJson').value = JSON.stringify(secureData, null, 2);
+                document.getElementById('jsonSuccessAlert').style.display = 'block';
+                
+            } catch (error) {
+                alert('Erreur lors du traitement du JSON : ' + error.message);
+            }
+        }
+
+        // ============================================
+        // FONCTIONS DE CHIFFREMENT AES
+        // ============================================
+        function chiffrerAES(donnees, cleSecrete) {
+            if (typeof CryptoJS === 'undefined') {
+                alert('La bibliothèque crypto-js n\'est pas chargée.');
+                return null;
+            }
+            const donneesString = typeof donnees === 'string' ? donnees : JSON.stringify(donnees);
+            return CryptoJS.AES.encrypt(donneesString, cleSecrete).toString();
+        }
+
+        function dechiffrerAES(donneeChiffree, cleSecrete) {
+            if (typeof CryptoJS === 'undefined') {
+                alert('La bibliothèque crypto-js n\'est pas chargée.');
+                return null;
+            }
+            try {
+                const bytes = CryptoJS.AES.decrypt(donneeChiffree, cleSecrete);
+                const donneeOriginale = bytes.toString(CryptoJS.enc.Utf8);
+                if (!donneeOriginale) throw new Error('Clé incorrecte');
+                return donneeOriginale;
+            } catch (error) {
+                console.error('Erreur de déchiffrement:', error);
+                return null;
+            }
+        }
+
+        // ============================================
+        // INITIALISATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📚 Tutoriel de Sécurité JSON chargé avec succès !');
+            console.log('🔒 MODE 83 - Formation Développement Web');
+            
+            // Ajouter des effets au survol des cartes
+            const cards = document.querySelectorAll('.content-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // ============================================
+        // GESTION DES ONGLETS
+        // ============================================
+        const triggerTabList = document.querySelectorAll('#mainTabs button');
+        triggerTabList.forEach(triggerEl => {
+            triggerEl.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-bs-target');
+                const targetPane = document.querySelector(targetId);
+                
+                if (targetPane) {
+                    targetPane.style.opacity = '0';
+                    setTimeout(() => {
+                        targetPane.style.opacity = '1';
+                    }, 100);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
